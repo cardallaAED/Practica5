@@ -152,6 +152,51 @@ Hazlo para el data frame con observaciones completas `clean_iris` (que no tiene 
   * Compara los resultados para los dos conjuntos en la variable `Petal.Length`.
 
 ```{r , include = TRUE}
+madm<-function(x){
+  mediana_x<-median(x,na.rm = TRUE)
+  resultado<-1.4826*median(abs(x-mediana_x),na.rm = TRUE)
+  return(resultado)
+}
+
+
+cat("Analisis para el dataframe clean_iris que no tiene NA \n")
+analisis_clean_iris<-clean_iris%>%
+                      summarise(
+                          across(
+                              where(is.numeric),
+                              list(
+                                  Media=mean,
+                                  Desviacion=sd,
+                                  Mediana=median,
+                                  MADM=madm,
+                                  iqr=IQR),
+                              .names="{.col}_{.fn}"
+                                ))
+analisis_clean_iris
+cat("Analisis para el dataframe dirty_iris que no tiene NA \n")
+analisis_dirty_iris<-dirty_iris%>%
+                      summarise(
+                          across(
+                              where(is.numeric),
+                              list(
+                                  Media=~mean(., na.rm = TRUE),
+                                  Desviacion=~sd(., na.rm = TRUE),
+                                  Mediana=~median(., na.rm = TRUE),
+                                  MADM=madm,
+                                  iqr=~IQR(., na.rm = TRUE)),
+                              .names="{.col}_{.fn}"
+                                ))
+              
+analisis_dirty_iris
+
+cat("Los valores para la variable Petal.Length \n")
+cat("Dataframe clean_iris")
+analisis_clean_iris%>%select(starts_with('Petal.Length'))
+cat("Dataframe dirty_iris")
+analisis_dirty_iris%>%select(starts_with('Petal.Length'))
+cat("Comparando los dos dataframe para ver la diferencia de valores ")
+cat("En cuanto a la Mediana y MAMD, vemos que tienen valores similares, esto significa que los valores que se han eliminado, eran valores extremos ")
+Cat("En cuanto a la media y desviación tipica, vemos que media se mantiene en valores proximos, pero la desviacion tipica se reduce a la mitad lo que nos indica que hay valores outliers")
 
 ```
 
