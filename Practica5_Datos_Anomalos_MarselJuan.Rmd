@@ -111,7 +111,7 @@ Nota: Puedes reemplazar los valores para cada variable del dataframe usando `mut
 
 ```{r Solucion ejercicio 2, include=TRUE, echo=TRUE, eval=TRUE, results=TRUE}
 # DEBEMOS ELIMINAR TAMBIEN LOS VALROES IGUALES A CERO YA QUE SE TRATA DE LONGITUDES DE PARTES DE UNA FLOR. NO PUEDEN SER O
-cleaner_iris<-dirty_iris%>%
+dirty_iris_NA<-dirty_iris%>%
   mutate(
     across(where(is.numeric),
             ~ifelse((is.infinite(.)|.<=0),
@@ -128,7 +128,8 @@ cleaner_iris<-dirty_iris%>%
   * Emplea después la función `na.omit` para quedarnos solo con las filas con datos completos en un nuevo data frame `clean_iris`.
 
 ```{r Solucion ejercicio 3, include=TRUE, echo=TRUE, eval=TRUE, results=TRUE}
-
+complete.cases(cleaner_iris)
+clear_iris[!complete.cases(cleaner_iris),]
 ```
 
 # Detección de outliers univariante
