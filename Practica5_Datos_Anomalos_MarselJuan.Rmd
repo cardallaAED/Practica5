@@ -128,8 +128,10 @@ dirty_iris_NA<-dirty_iris%>%
   * Emplea después la función `na.omit` para quedarnos solo con las filas con datos completos en un nuevo data frame `clean_iris`.
 
 ```{r Solucion ejercicio 3, include=TRUE, echo=TRUE, eval=TRUE, results=TRUE}
-complete.cases(cleaner_iris)
-clear_iris[!complete.cases(cleaner_iris),]
+cat("Numero de filas completas", sum(complete.cases(dirty_iris_NA)),"\n")
+porcentaje<-(sum(complete.cases(dirty_iris_NA))/nrow(dirty_iris_NA))*100
+cat("Porcentaje de observaciones",round(porcentaje,2),"%")
+clean_iris<-na.omit(dirty_iris_NA)
 ```
 
 # Detección de outliers univariante
